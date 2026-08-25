@@ -1,0 +1,7 @@
+python-telegram-bot==21.9
+openai>=1.35.0
+asyncpg>=0.29.0
+apscheduler==3.10.4
+python-dotenv>=1.0.0
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
