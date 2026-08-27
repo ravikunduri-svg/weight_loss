@@ -95,6 +95,9 @@ async def cmd_swap(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text("Please send /start first.")
         return
     plan = await get_current_plan(update.effective_user.id)
+    if not plan:
+        await update.message.reply_text("No active plan found. Please complete onboarding with /start first.")
+        return
     args = context.args
     meal_type = args[0].lower() if args else "breakfast"
     if meal_type not in ("breakfast", "lunch", "dinner", "snack"):
