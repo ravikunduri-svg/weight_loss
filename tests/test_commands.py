@@ -50,10 +50,11 @@ async def test_cmd_weight_logs_correctly(sample_user):
 
 
 @pytest.mark.asyncio
-async def test_cmd_swap_invalid_meal_type(sample_user):
+async def test_cmd_swap_invalid_meal_type(sample_user, sample_plan):
     update = _make_update()
     ctx = _make_context(args=["coffee"])
-    with patch("handlers.commands.get_user", AsyncMock(return_value=sample_user)):
+    with patch("handlers.commands.get_user", AsyncMock(return_value=sample_user)), \
+         patch("handlers.commands.get_current_plan", AsyncMock(return_value=sample_plan)):
         from handlers.commands import cmd_swap
         await cmd_swap(update, ctx)
     assert "Usage" in update.message.reply_text.call_args[0][0]

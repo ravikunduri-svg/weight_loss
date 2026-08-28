@@ -20,7 +20,7 @@ async def upsert_daily_log(telegram_id: int, log_date: date, **fields) -> None:
     )
     values = [telegram_id, log_date] + list(fields.values())
 
-    async with get_pool().acquire() as conn:
+    async with pool.acquire() as conn:
         await conn.execute(
             f"""
             INSERT INTO daily_logs (telegram_id, log_date, {', '.join(fields)})
